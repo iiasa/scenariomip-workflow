@@ -27,7 +27,7 @@ def submission(df: pyam.IamDataFrame):
 
     # Append marker identifier to scenario name and assign meta-indicator
     for model, scenario, abbreviation in MARKER_MAPPING_LIST:
-        if model in df.model:
+        if model in df.model and scenario in df.scenario:
             df.rename(
                 model={model: model},
                 scenario={scenario: scenario + " (Marker)"},
